@@ -16,7 +16,7 @@ Enrich People and Companies in Twenty with Generect B2B data: LinkedIn profile, 
 | Company | LinkedIn URL (`/company/...`), then domain (not a free-mail domain) | `POST /api/v1/enrich/database/company/` |
 
 - Names alone are never sent: a lookup needs a LinkedIn URL, an email or a domain.
-- Live lookups ($0.04) are used only for LinkedIn URLs and only when you turn on "Live LinkedIn lookups".
+- Real-time lookups ($0.04) are used only for LinkedIn URLs and only when you turn on "Real-time lookups".
 
 ## What it writes
 
@@ -59,7 +59,7 @@ You pay Generect, with your own key, per match:
 |---|---|
 | Match from Generect's database | $0.02 |
 | Nothing found | $0 |
-| Live LinkedIn lookup (only when turned on) | $0.04 |
+| Real-time lookup (only when turned on) | $0.04 |
 
 The amount actually charged is read from Generect's response, so custom account pricing is respected. Every run reports what it spent.
 
@@ -76,7 +76,7 @@ On Twenty Cloud each run of the app's functions also uses a little of your works
 
 | Setting | Default | What it does |
 |---|---|---|
-| Live LinkedIn lookups | Off | LinkedIn lookups fetch live data ($0.04 instead of $0.02) |
+| Real-time lookups | Off | Lookups by LinkedIn URL use a real-time lookup instead of the database ($0.04 instead of $0.02) |
 | Spend cap per run, USD | 5 | One click or one workflow run stops before spending more; 0 = no paid lookups |
 
 **Self-hosted Twenty** (2.45 or later) must allow logic functions: set `LOGIC_FUNCTION_TYPE=LOCAL` (or `LAMBDA`) for the server and the worker. Otherwise the app installs but its command fails with "Logic function execution is disabled".

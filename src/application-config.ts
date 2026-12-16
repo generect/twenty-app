@@ -19,7 +19,7 @@ export default defineApplication({
   billing: {
     // Free text only: Generect bills your own Generect account, nothing is charged in Twenty credits by the app.
     description:
-      'Pay Generect per match with your own API key: $0.02 per enriched record, $0 when nothing is found. Optional live LinkedIn lookups cost $0.04. Keys starting with test_ return sample data for $0.',
+      'Pay Generect per match with your own API key: $0.02 per enriched record, $0 when nothing is found. Optional real-time lookups cost $0.04. Keys starting with test_ return sample data for $0.',
   },
   // Per-workspace configuration: every installing workspace brings its own key and choices.
   // Secret variables are encrypted per workspace and only reach logic functions, never the browser.
@@ -34,9 +34,9 @@ export default defineApplication({
     },
     REALTIME_LINKEDIN_LOOKUPS: {
       universalIdentifier: APP_VARIABLE_IDS.REALTIME_LINKEDIN_LOOKUPS,
-      label: 'Live LinkedIn lookups (double price)',
+      label: 'Real-time lookups (double price)',
       description:
-        'Off by default: lookups use Generect\'s database ($0.02 per match, $0 per miss; data refreshed within 60 days). On: LinkedIn-URL lookups always fetch live ($0.04). Email lookups never use live mode.',
+        'Off by default: lookups use Generect\'s database ($0.02 per match, $0 per miss; data refreshed within 60 days). On: lookups by LinkedIn URL always use a real-time lookup ($0.04). Email lookups never use real-time mode.',
       type: FieldType.BOOLEAN,
       value: false,
     },

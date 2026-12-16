@@ -8,7 +8,7 @@ export default defineField({
   type: FieldType.TEXT,
   name: 'generectDescription',
   label: 'Description (Generect)',
-  description: 'Company description from LinkedIn.',
+  description: 'Company description.',
   icon: 'IconFileDescription',
   isNullable: true,
 });

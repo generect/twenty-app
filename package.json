@@ -1,6 +1,6 @@
 {
   "name": "@generect/generect",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Generect for Twenty CRM: enrich People and Companies with Generect B2B data (LinkedIn, job title, location, industry, headcount). Fills empty fields only.",
   "license": "MIT",
   "author": "Generect <support@generect.com>",
@@ -20,7 +20,8 @@
     "enrichment",
     "generect",
     "b2b-data",
-    "linkedin"
+    "sales",
+    "lead-enrichment"
   ],
   "engines": {
     "node": "^24.5.0",
