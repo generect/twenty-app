@@ -1,40 +1,33 @@
 # Generect for Twenty
 
-Enrich People and Companies in Twenty with Generect B2B data: LinkedIn profile, job title, location, industry, headcount and headquarters. The app fills empty fields only. It never overwrites what your team has typed.
+Enrich Companies in Twenty with Generect company data: industry, headcount, headquarters, founded year, company type, description, domain and LinkedIn page. The app fills empty fields only. It never overwrites what your team has typed.
 
 ## What you get
 
-- **Enrich with Generect** in the command menu (Ctrl+K or the "⋮" menu) on People and Companies. Select one record or up to 50 and run it. The result shows in a snackbar. Each record keeps its own line in the "Generect Result" field.
-- **Workflow steps** "Enrich people with Generect" and "Enrich companies with Generect". Use them to enrich records automatically, for example every person a teammate creates (see "Automate it" below).
+- **Enrich with Generect** in the command menu (Ctrl+K or the "⋮" menu) on Companies. Select one record or up to 50 and run it. The result shows in a snackbar. Each record keeps its own line in the "Generect Result" field.
+- **Workflow step** "Enrich companies with Generect". Use it to enrich records automatically, for example every company a teammate creates (see "Automate it" below).
 - **Your own Generect key.** Each workspace connects its own Generect account, so you pay Generect directly and only for what is found.
 
 ## How a record is looked up
 
 | Record | Identifier, in this order | Generect endpoint |
 |---|---|---|
-| Person | LinkedIn URL (`/in/...`), then primary email | `POST /api/v1/enrich/database/lead/` |
-| Company | LinkedIn URL (`/company/...`), then domain (not a free-mail domain) | `POST /api/v1/enrich/database/company/` |
+| Company | LinkedIn company page (`/company/...`), then domain (not a free-mail domain) | `POST /api/v1/enrich/database/company/` |
 
-- Names alone are never sent: a lookup needs a LinkedIn URL, an email or a domain.
-- Real-time lookups ($0.04) are used only for LinkedIn URLs and only when you turn on "Real-time lookups".
+- Names alone are never sent: a lookup needs a LinkedIn company page or a domain.
+- Real-time lookups ($0.04) are used only for LinkedIn pages and only when you turn on "Real-time lookups".
+- The app also has a command and a workflow step for People. They work only for Generect accounts with lead data access. On other accounts Generect refuses them with "People data is not available on this account", and nothing is charged.
 
 ## What it writes
 
 Every field is filled **only when it is empty**. Fields your workspace does not have are skipped.
-
-| Person | From Generect |
-|---|---|
-| First / last name (only the empty half) | `first_name` / `last_name` |
-| Job title (only for a current position) | `job_title` |
-| LinkedIn (when found by email) | `linkedin_url` |
-| Headline, Location, Current company, Industry, Lead ID (app fields) | profile |
 
 | Company | From Generect |
 |---|---|
 | Name, Domain, LinkedIn | company profile |
 | Address (country with city or state) | headquarters |
 | Employees (exact number only) | `headcount_exact` |
-| Industry, Headcount range, Headcount, Founded, Type, Description, HQ, Company ID, Domain (app fields) | profile |
+| Industry, Headcount range, Headcount, Founded, Type, Description, HQ, Company ID, Domain (app fields) | company profile |
 
 The app also keeps a few fields of its own on each record: Generect Status, Enriched At, Last Attempt, Input Hash, Generect Result and the raw payload.
 
@@ -45,8 +38,8 @@ The app also keeps a few fields of its own on each record: Generect Status, Enri
 | MATCHED | Found; empty fields were filled | one match |
 | COMPLETE | Everything was already filled, no lookup made | $0 |
 | NO_MATCH | Generect found nothing | $0 |
-| MISMATCH | (Company) Generect returned another domain; nothing written | one match |
-| NO_IDENTIFIER | No LinkedIn URL, email or domain | $0 |
+| MISMATCH | Generect returned another domain; nothing written | one match |
+| NO_IDENTIFIER | No LinkedIn company page or domain | $0 |
 | INSUFFICIENT_CREDITS | Your Generect balance is empty; the run stops | $0 |
 | WRITE_FAILED | The lookup succeeded but saving to Twenty failed | one match |
 | ERROR | Generect was unavailable after retries | $0 |
@@ -76,7 +69,7 @@ On Twenty Cloud each run of the app's functions also uses a little of your works
 
 | Setting | Default | What it does |
 |---|---|---|
-| Real-time lookups | Off | Lookups by LinkedIn URL use a real-time lookup instead of the database ($0.04 instead of $0.02) |
+| Real-time lookups | Off | Lookups by LinkedIn page use a real-time lookup instead of the database ($0.04 instead of $0.02) |
 | Spend cap per run, USD | 5 | One click or one workflow run stops before spending more; 0 = no paid lookups |
 
 **Self-hosted Twenty** (2.45 or later) must allow logic functions: set `LOGIC_FUNCTION_TYPE=LOCAL` (or `LAMBDA`) for the server and the worker. Otherwise the app installs but its command fails with "Logic function execution is disabled".
@@ -85,8 +78,8 @@ On Twenty Cloud each run of the app's functions also uses a little of your works
 
 There is no hidden background trigger: nothing runs and nothing is spent until you ask. To enrich records automatically, build a workflow:
 
-1. Workflows → New workflow → trigger **Record is created** on People (or Companies).
-2. Add the step **Enrich people with Generect** (or **Enrich companies with Generect**) and pass the trigger's record to it.
+1. Workflows → New workflow → trigger **Record is created** on Companies.
+2. Add the step **Enrich companies with Generect** and pass the trigger's record to it.
 3. Activate the workflow.
 
 A workflow run follows stricter rules than a click. A record whose lookup was paid but could not be saved is never looked up again automatically. A failed lookup waits 7 days before the next try.
@@ -101,7 +94,7 @@ A workflow run follows stricter rules than a click. A record whose lookup was pa
 
 ## Permissions
 
-- Anyone in the workspace who can see People or Companies can run the command. Each run spends Generect credits. Installing the app, changing its settings and seeing the key need the Applications permission.
+- Anyone in the workspace who can see Companies can run the command. Each run spends Generect credits. Installing the app, changing its settings and seeing the key need the Applications permission.
 - The app's functions run as the clicking person, limited by the app's role: read and update People and Companies, nothing else.
 
 ## Support
