@@ -7,11 +7,11 @@ export default defineApplication({
   universalIdentifier: APPLICATION_UNIVERSAL_IDENTIFIER,
   displayName: 'Generect',
   description:
-    'Enrich People and Companies with Generect B2B data: LinkedIn profile, job title, location, industry, headcount, HQ. Fills empty fields only and never overwrites your data.',
+    'Enrich Companies with Generect company data: industry, headcount, headquarters, founded year, type, description, domain and LinkedIn page. Fills empty fields only and never overwrites your data.',
   author: 'Generect',
   category: 'Enrichment',
   logo: 'public/generect-logo.svg',
-  galleryImages: ['public/gallery/enriched-person.png', 'public/gallery/enrich-command.png', 'public/gallery/enriched-company.png'],
+  galleryImages: ['public/gallery/enriched-company.png', 'public/gallery/enrich-command.png'],
   websiteUrl: 'https://generect.com',
   termsUrl: 'https://generect.com/terms',
   emailSupport: 'support@generect.com',
@@ -36,7 +36,7 @@ export default defineApplication({
       universalIdentifier: APP_VARIABLE_IDS.REALTIME_LINKEDIN_LOOKUPS,
       label: 'Real-time lookups (double price)',
       description:
-        'Off by default: lookups use Generect\'s database ($0.02 per match, $0 per miss; data refreshed within 60 days). On: lookups by LinkedIn URL always use a real-time lookup ($0.04). Email lookups never use real-time mode.',
+        'Off by default: lookups use Generect\'s database ($0.02 per match, $0 per miss; data refreshed within 60 days). On: lookups by LinkedIn page always use a real-time lookup ($0.04). Other lookups never use real-time mode.',
       type: FieldType.BOOLEAN,
       value: false,
     },
